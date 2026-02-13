@@ -1,4 +1,5 @@
 #include<iostream>
+#include<cmath>
 using namespace std;
 
 struct Rect{
@@ -6,18 +7,13 @@ struct Rect{
 };
 
 double overlap(Rect R1, Rect R2) {
-    double left = max(R1.x, R2.x);
-    double right = min(R1.x + R1.w, R2.x + R2.w);
-
-    double top_edge = max(R1.y, R2.y);
-    double bottom_edge = min(R1.y + R1.h, R2.y + R2.h);
-
-    double overlap_w = right - left;
-    double overlap_h = bottom_edge - top_edge;
-
+	double overlap_w = min(R1.x + R1.w, R2.x + R2.w) - max(R1.x, R2.x);
+    double overlap_h = min(R1.y, R2.y) - max(R1.y-R1.h, R2.y-R2.h);
     if (overlap_w <= 0 || overlap_h <= 0) {
         return 0;
     }
 
     return overlap_w * overlap_h;
 }
+
+	
